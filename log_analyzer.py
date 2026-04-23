@@ -1,3 +1,11 @@
+from datetime import datetime
+
+
+def read_logs(file_path):
+    with open(file_path, "r") as file:
+        return file.readlines()
+
+
 def read_logs(file_path):
     with open(file_path, "r") as file:
         return file.readlines()
@@ -36,7 +44,9 @@ def detect_failed_logins(logs):
 
 
 logs = read_logs("sample.log")
-print(logs)
+
+print("Scan Time:", datetime.now())  # 👈 ADD HERE
+
 failed = detect_failed_logins(logs)
 
 print("Failed Login Attempts:")
@@ -44,4 +54,3 @@ for ip, count in failed.items():
     print(f"{ip} → {count} times")
 
 detect_brute_force(failed)
-detect_forbidden_access(logs)
